@@ -1,0 +1,42 @@
+<div class="bg-blue-500 rounded-3xl p-6 text-white">
+  <h2 class="text-2xl font-poppins font-normal mb-4">Task Table</h2>
+
+  <div class="bg-white rounded-2xl shadow-lg p-4 text-black">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-full">
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let element"> {{ element.id }} </td>
+      </ng-container>
+
+      <!-- Task Column -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef> Task </th>
+        <td mat-cell *matCellDef="let element"> {{ element.title }} </td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef> Status </th>
+        <td mat-cell *matCellDef="let element">
+          <span [ngClass]="{'text-green-600': element.is_completed, 'text-red-600': !element.is_completed}">
+            {{ element.is_completed ? 'Completed' : 'Pending' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Due Date Column -->
+      <ng-container matColumnDef="dueDate">
+        <th mat-header-cell *matHeaderCellDef> Due Date </th>
+        <td mat-cell *matCellDef="let element"> {{ element.dueDate || '-' }} </td>
+      </ng-container>
+
+      <!-- Header + Rows -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]"></mat-paginator>
+  </div>
+</div>

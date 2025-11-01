@@ -1,0 +1,97 @@
+<form class="my-10 space-y-6">
+  <div class="space-y-3 text-left">
+    <div class="relative">
+      <input type="text" id="lastname" class="peer block rounded-full! bg-blue-600/5!" placeholder=" " />
+      <label
+        for="firstname"
+        class="text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1">
+        First Name
+      </label>
+    </div>
+  </div>
+
+
+   <div class="space-y-3 text-left">
+    <div class="relative">
+      <input type="text" id="lastname" class="peer block rounded-full! bg-blue-600/5!" placeholder=" " />
+      <label
+        for="lastname"
+        class="text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1">
+        Last Name
+      </label>
+    </div>
+  </div>
+
+  <div class="space-y-3 text-left">
+    <div class="relative">
+      <input type="text" id="email" class="peer block rounded-full! bg-blue-600/5!" placeholder=" " />
+      <label
+        for="email"
+        class="text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1">
+        Email address
+      </label>
+    </div>
+    <div class="relative">
+      <input type="password" id="password" class="peer block rounded-full! bg-blue-600/5!" placeholder=" " />
+      <label
+        for="password"
+        class="text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1">
+        Password
+      </label>
+      <span class="text-muted-foreground absolute top-2 cursor-pointer ltr:right-3 rtl:left-3">
+        <svg-icon src="assets/icons/heroicons/outline/eye-off.svg" [svgClass]="'h-5 w-5'"> </svg-icon>
+        <svg-icon src="assets/icons/heroicons/outline/eye.svg" [svgClass]="'h-5 w-5 hidden'"> </svg-icon>
+      </span>
+    </div>
+    <!-- Password Meeter -->
+    <div class="grid grid-cols-4 gap-2">
+      <div class="rounded-xs bg-muted h-1"></div>
+      <div class="rounded-xs bg-muted h-1"></div>
+      <div class="rounded-xs bg-muted h-1"></div>
+      <div class="rounded-xs bg-muted h-1"></div>
+    </div>
+    <span class="text-muted-foreground text-xs">
+      Use 8 or more characters with a mix of letters, numbers & symbols.
+    </span>
+    <div class="relative">
+      <input type="password" id="confirm-password" class="peer block rounded-full! bg-blue-600/5!" placeholder=" " />
+      <label
+        for="confirm-password"
+        class="text-muted-foreground peer-focus:text-primary absolute top-2 left-1 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2">
+        Confirm Password
+      </label>
+    </div>
+  </div>
+
+  <!-- Register Button -->
+  <div>
+    <app-button full impact="bold" tone="primary" shape="rounded" size="medium">Register</app-button>
+  </div>
+
+  <div
+    class="before:border-muted after:border-muted my-4 flex items-center before:mt-0.5 before:flex-1 before:border-t after:mt-0.5 after:flex-1 after:border-t">
+    <p class="text-muted-foreground mx-4 mb-0 text-center text-sm">or continue with social account</p>
+  </div>
+
+  <div class="flex justify-between space-x-2">
+  <div routerLink="/dashboard">
+    <app-button full impact="bold" tone="light" shape="rounded" size="medium">
+      <svg-icon src="assets/icons/google-logo.svg" [svgClass]="'h-6 w-6 mr-2'"> </svg-icon>
+      Sign Up with Google
+    </app-button>
+  </div>
+ 
+  <div routerLink="/dashboard">
+    <app-button full impact="bold" tone="light" shape="rounded" size="medium">
+      <svg-icon src="assets/back/applelog.svg" [svgClass]="'h-6 w-6 mr-2'"> </svg-icon>
+      Sign in with Apple
+    </app-button>
+  </div>
+  </div>
+
+  <!-- Sign-up -->
+  <div class="text-muted-foreground flex items-center text-sm">
+    Already have an Account?
+    <app-button routerLink="/auth/sign-in" impact="none" tone="primary" shape="rounded" size="small">Login</app-button>
+  </div>
+</form>

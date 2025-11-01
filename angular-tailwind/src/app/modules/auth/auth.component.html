@@ -1,0 +1,18 @@
+<div class="flex h-screen w-screen">
+  <div class="auth-bg bg-blue-500 hidden flex-1 items-center justify-center bg-cover lg:flex">
+    <div class="max-w-2xl space-y-4 p-8 text-center text-white">
+      <img src="./assets/back/rafiki.svg" alt="dashboard widget" />
+    </div>
+  </div>
+  <div class="bg-white flex flex-1 items-center justify-center">
+    <div class="max-w-md overflow-y-auto px-4 sm:w-[500px]">
+      <!-- logo -->
+      <div class="flex items-center justify-center gap-3">
+          <img src="assets/back/taskermate.svg" Class="'h-40 w-40'"/>
+        <!-- <b class="text-md text-foreground font-bold"> TaskMate </b> -->
+      </div>
+      <!-- Route -->
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

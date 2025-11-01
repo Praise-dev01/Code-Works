@@ -1,0 +1,81 @@
+<div class="bg-blue-500 rounded-3xl p-6 relative overflow-hidden">
+  <div class="p-6">
+    <h2 class="text-3xl font-normal text-white mb-6 font-poppins">Calendar</h2>
+
+    <!-- Flex container -->
+    <div class="flex flex-col lg:flex-row gap-6">
+      
+      <!-- Today's Schedule -->
+      <div class="bg-white rounded-2xl shadow-lg p-4 w-full lg:w-1/3">
+        <h3 class="text-xl font-semibold mb-4 text-blue-600">Today's Schedule</h3>
+
+        <ul *ngIf="todaysTasks.length; else noTasks">
+          <li
+            *ngFor="let task of todaysTasks"
+            class="border-b border-gray-200 py-2 flex justify-between items-start"
+          >
+            <div>
+              <p class="font-medium text-gray-800">{{ task.title }}</p>
+              <p class="text-sm text-gray-500" *ngIf="task.description">
+                {{ task.description }}
+              </p>
+            </div>
+            <p
+              class="text-sm font-semibold"
+              [class.text-green-600]="task.is_completed"
+              [class.text-red-500]="!task.is_completed"
+            >
+              {{ task.is_completed ? 'Done' : 'Pending' }}
+            </p>
+          </li>
+        </ul>
+
+        <ng-template #noTasks>
+          <p class="text-gray-500">No tasks scheduled for today.</p>
+        </ng-template>
+      </div>
+
+      <!-- Main Calendar -->
+      <div class="bg-white rounded-2xl shadow-lg p-4 flex-1">
+        <full-calendar [options]="calendarOptions"></full-calendar>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 🟦 Slide-in Side Panel -->
+  <div
+    class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out"
+    [class.translate-x-0]="selectedTask"
+    [class.translate-x-full]="!selectedTask"
+  >
+    <div class="p-6">
+      <button
+        class="text-blue-600 font-semibold mb-4"
+        (click)="closePopup()"
+
+      >
+        ✕ Close
+      </button>
+
+      <div *ngIf="selectedTask">
+        <h3 class="text-2xl font-semibold mb-2 text-blue-600">
+          {{ selectedTask.title }}
+        </h3>
+        <p class="text-gray-700 mb-2">
+          <strong>Description:</strong> {{ selectedTask.description || 'No description provided' }}
+        </p>
+        <p class="text-gray-700 mb-2">
+          <strong>Due Date:</strong> {{ selectedTask.dueDate || 'No due date' }}
+        </p>
+        <p
+          class="text-sm font-semibold mt-3"
+          [class.text-green-600]="selectedTask.is_completed"
+          [class.text-red-500]="!selectedTask.is_completed"
+        >
+          Status: {{ selectedTask.is_completed ? 'Completed' : 'Pending' }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

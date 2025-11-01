@@ -1,0 +1,40 @@
+:host ::ng-deep .fc {
+  max-height: 350px; /* adjust as needed */
+}
+.calendar-container {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.calendar-view {
+  flex: 2;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.today-schedule {
+  flex: 1;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.today-schedule h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* Make the side panel slide smoothly */
+.translate-x-full {
+  transform: translateX(100%);
+}
+
+.translate-x-0 {
+  transform: translateX(0);
+}
+
